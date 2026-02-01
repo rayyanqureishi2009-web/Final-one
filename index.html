@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayyan's Showcase ✨</title>
+    <style>
+        :root { --primary: #0077b6; --bg: #f0f9ff; }
+        body { margin: 0; font-family: sans-serif; background: var(--bg); text-align: center; overflow-x: hidden; }
+        .screen { height: 100vh; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        #screen1 { display: flex; } /* Pehli screen dikhane ke liye */
+        .btn { background: var(--primary); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 1.1rem; cursor: pointer; }
+        .cake { font-size: 100px; cursor: pointer; }
+        .star { font-size: 40px; cursor: pointer; margin: 10px; display: inline-block; animation: float 2s infinite; }
+        @keyframes float { 50% { transform: translateY(-10px); } }
+        #memory-box { font-weight: bold; color: var(--primary); margin: 20px; min-height: 24px; }
+    </style>
+</head>
+<body>
+
+    <section id="screen1" class="screen">
+        <h1>Welcome to Rayyan's Showcase 🚀</h1>
+        <button class="btn" onclick="nextScreen(2)">Start Interaction</button>
+    </section>
+
+    <section id="screen2" class="screen">
+        <h2>Level 2: The Cake 🎂</h2>
+        <p>Tap the cake to cut it!</p>
+        <div class="cake" onclick="nextScreen(3)">🎂</div>
+    </section>
+
+    <section id="screen3" class="screen">
+        <h2>Level 3: Memory Lane 🌟</h2>
+        <div id="memory-box">Tap a star to see a memory!</div>
+        <div>
+            <span class="star" onclick="showMem('2 hour long calls! 📞')">⭐</span>
+            <span class="star" onclick="showMem('Laughing at the waiter! 😂')">⭐</span>
+        </div>
+        <button class="btn" onclick="alert('Success! Next levels working.')">Next Level</button>
+    </section>
+
+    <script>
+        // Ye function screens change karta hai
+        function nextScreen(num) {
+            // Saari screens hide karo
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+            // Agli screen dikhao
+            document.getElementById('screen' + num).style.display = 'flex';
+        }
+
+        function showMem(msg) {
+            document.getElementById('memory-box').innerText = msg;
+        }
+    </script>
+</body>
+</html>
